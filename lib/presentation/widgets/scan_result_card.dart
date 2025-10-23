@@ -139,33 +139,87 @@ class ScanResultCard extends StatelessWidget {
   }
 
   Widget _buildActionButtons(BuildContext context) {
-    return Row(
+    final isUrl = parsedCode.type == CodeType.url;
+    final primaryAction = parsedCode.actions.first;
+
+    return Column(
       children: [
-        // Primary action
-        Expanded(
-          child: custom.NeumorphicButton(
-            onPressed: () => onAction(parsedCode.actions.first, parsedCode),
-            child: Text(
-              parsedCode.actions.first,
-              style: const TextStyle(fontWeight: FontWeight.w600),
+        // Primary action - enhanced for URLs
+        if (isUrl)
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ElevatedButton.icon(
+              onPressed: () => onAction(primaryAction, parsedCode),
+              icon: const Icon(Icons.open_in_browser, size: 20),
+              label: Text(
+                primaryAction,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  vertical: 12,
+                  horizontal: 16,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                elevation: 4,
+              ),
+            ),
+          )
+        else
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 8),
+            child: custom.NeumorphicButton(
+              onPressed: () => onAction(primaryAction, parsedCode),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(_getActionIcon(primaryAction), size: 18),
+                  const SizedBox(width: 8),
+                  Text(
+                    primaryAction,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(width: 8),
 
-        // Secondary actions
-        if (parsedCode.actions.length > 1)
-          custom.NeumorphicButton(
-            onPressed: () => _showMoreActions(context),
-            child: const Icon(Icons.more_horiz),
-          ),
+        // Secondary actions row
+        Row(
+          children: [
+            // Secondary actions
+            if (parsedCode.actions.length > 1)
+              Expanded(
+                child: custom.NeumorphicButton(
+                  onPressed: () => _showMoreActions(context),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.more_horiz, size: 18),
+                      const SizedBox(width: 4),
+                      const Text('More'),
+                    ],
+                  ),
+                ),
+              ),
 
-        const SizedBox(width: 8),
+            if (parsedCode.actions.length > 1) const SizedBox(width: 8),
 
-        // Resume scan
-        custom.NeumorphicButton(
-          onPressed: onResumeScan,
-          child: const Icon(Icons.qr_code_scanner),
+            // Resume scan
+            custom.NeumorphicButton(
+              onPressed: onResumeScan,
+              child: const Icon(Icons.qr_code_scanner),
+            ),
+          ],
         ),
       ],
     );
@@ -386,6 +440,33 @@ class ScanResultCard extends StatelessWidget {
     );
   }
 
+  IconData _getActionIcon(String action) {
+    switch (action) {
+      case 'Open in Browser':
+        return Icons.open_in_browser;
+      case 'Copy':
+        return Icons.copy;
+      case 'Share':
+        return Icons.share;
+      case 'Send Email':
+        return Icons.email;
+      case 'Call':
+        return Icons.phone;
+      case 'Connect to WiFi':
+        return Icons.wifi;
+      case 'Add Contact':
+        return Icons.person_add;
+      case 'Send SMS':
+        return Icons.sms;
+      case 'Add to Calendar':
+        return Icons.calendar_today;
+      case 'Search':
+        return Icons.search;
+      default:
+        return Icons.touch_app;
+    }
+  }
+
   void _showMoreActions(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -416,33 +497,6 @@ class ScanResultCard extends StatelessWidget {
             ),
           ),
     );
-  }
-
-  IconData _getActionIcon(String action) {
-    switch (action) {
-      case 'Open in Browser':
-        return Icons.open_in_browser;
-      case 'Copy':
-        return Icons.copy;
-      case 'Share':
-        return Icons.share;
-      case 'Send Email':
-        return Icons.email;
-      case 'Call':
-        return Icons.phone;
-      case 'Connect to WiFi':
-        return Icons.wifi;
-      case 'Add Contact':
-        return Icons.person_add;
-      case 'Send SMS':
-        return Icons.message;
-      case 'Add to Calendar':
-        return Icons.calendar_today;
-      case 'Search':
-        return Icons.search;
-      default:
-        return Icons.more_horiz;
-    }
   }
 
   Color _getTypeColor() {

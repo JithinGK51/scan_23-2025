@@ -55,9 +55,11 @@ class AppConstants {
   static const Duration longAnimation = Duration(milliseconds: 500);
 
   // Scanner Settings
-  static const double scanFrameSize = 250.0;
-  static const double scanFrameCornerRadius = 24.0;
-  static const double laserAnimationDuration = 2000.0; // milliseconds
+  static const double scanFrameSize = 320.0;
+  static const double scanFrameCornerRadius = 16.0;
+  static const double laserAnimationDuration = 1500.0; // milliseconds
+  static const double quickActionButtonSize = 56.0;
+  static const double scanSuccessFeedbackDuration = 300.0;
 
   // File Paths
   static const String downloadsFolder = 'ProScanner';

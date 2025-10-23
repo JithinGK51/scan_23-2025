@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -99,9 +100,10 @@ class _QRGeneratorScreenState extends ConsumerState<QRGeneratorScreen>
       children: [
         Text(
           'QR Code Type',
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
         const SizedBox(height: 8),
         Container(
@@ -110,9 +112,18 @@ class _QRGeneratorScreenState extends ConsumerState<QRGeneratorScreen>
             child: DropdownButton<String>(
               value: _selectedType,
               isExpanded: true,
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
               items:
                   AppConstants.qrTypes.map((type) {
-                    return DropdownMenuItem(value: type, child: Text(type));
+                    return DropdownMenuItem(
+                      value: type,
+                      child: Text(
+                        type,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
+                    );
                   }).toList(),
               onChanged: (value) {
                 setState(() {
@@ -252,9 +263,10 @@ class _QRGeneratorScreenState extends ConsumerState<QRGeneratorScreen>
           width: 100,
           child: Text(
             label,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
         ),
         const SizedBox(width: 12),
@@ -263,11 +275,17 @@ class _QRGeneratorScreenState extends ConsumerState<QRGeneratorScreen>
             decoration: MaterialStyles.container,
             child: TextFormField(
               controller: _controllers[key],
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
               decoration: InputDecoration(
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 8,
+                ),
+                hintStyle: TextStyle(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
               onChanged: (value) {
@@ -315,9 +333,10 @@ class _QRGeneratorScreenState extends ConsumerState<QRGeneratorScreen>
       children: [
         Text(
           'Preview',
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
         const SizedBox(height: 16),
         Center(
@@ -463,10 +482,16 @@ class _QRGeneratorScreenState extends ConsumerState<QRGeneratorScreen>
 
     switch (_selectedType) {
       case 'URL':
+        parameters['url'] = _controllers[_selectedType]!.text;
+        break;
       case 'Text':
-      case 'Phone':
-      case 'Email':
         parameters['text'] = _controllers[_selectedType]!.text;
+        break;
+      case 'Phone':
+        parameters['phone'] = _controllers[_selectedType]!.text;
+        break;
+      case 'Email':
+        parameters['email'] = _controllers[_selectedType]!.text;
         break;
       case 'Contact':
         parameters['name'] = _controllers['contact_name']?.text ?? '';
@@ -534,8 +559,8 @@ class _QRGeneratorScreenState extends ConsumerState<QRGeneratorScreen>
   Future<void> _copyQRCode() async {
     if (_generatedData.isEmpty) return;
 
-    // Implementation would use Clipboard.setData
-    _showSnackBar('QR code copied to clipboard');
+    await Clipboard.setData(ClipboardData(text: _generatedData));
+    _showSnackBar('QR code data copied to clipboard');
   }
 
   void _showSnackBar(String message) {

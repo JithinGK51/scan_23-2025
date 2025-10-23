@@ -33,7 +33,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
   void initState() {
     super.initState();
     _laserController = AnimationController(
-      duration: const Duration(milliseconds: 2000),
+      duration: const Duration(milliseconds: 1500),
       vsync: this,
     )..repeat();
 
@@ -74,6 +74,12 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
 
             // Result card
             if (_showResult && _currentResult != null) _buildResultCard(),
+
+            // Quick Open in Browser button for URLs
+            if (_showResult &&
+                _currentResult != null &&
+                _currentResult!.type == CodeType.url)
+              _buildQuickOpenButton(),
 
             // Error message
             if (scannerState.error != null)
@@ -137,6 +143,40 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
             ),
           ),
 
+          // Scan count indicator
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Theme.of(
+                context,
+              ).colorScheme.surface.withValues(alpha: 0.8),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: Theme.of(
+                  context,
+                ).colorScheme.outline.withValues(alpha: 0.3),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.qr_code_scanner,
+                  size: 16,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  'Scan',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
           // Camera switch
           custom.NeumorphicButton(
             onPressed:
@@ -164,6 +204,22 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
         onAction: _handleAction,
         onClose: _closeResult,
         onResumeScan: _resumeScanning,
+      ),
+    );
+  }
+
+  Widget _buildQuickOpenButton() {
+    return Positioned(
+      bottom: 200,
+      right: 20,
+      child: FloatingActionButton.extended(
+        onPressed: () => _openUrl(_currentResult!.content),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.open_in_browser, size: 20),
+        label: const Text('Open', style: TextStyle(fontSize: 12)),
+        elevation: 8,
+        heroTag: 'quick_open_browser',
       ),
     );
   }
@@ -296,7 +352,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     try {
       final uri = Uri.parse(url);
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
       }
     } catch (e) {
       _showSnackBar('Failed to open URL: $e');
@@ -320,7 +376,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     try {
       final uri = Uri.parse('mailto:$email');
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
       }
     } catch (e) {
       _showSnackBar('Failed to open email: $e');
@@ -331,7 +387,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     try {
       final uri = Uri.parse('tel:$phone');
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
       }
     } catch (e) {
       _showSnackBar('Failed to make call: $e');
@@ -354,7 +410,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
       final message = parsedCode.metadata?['message'] ?? '';
       final uri = Uri.parse('sms:$phone?body=$message');
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
       }
     } catch (e) {
       _showSnackBar('Failed to send SMS: $e');
@@ -372,7 +428,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
         'https://www.google.com/search?q=${Uri.encodeComponent(content)}',
       );
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
       }
     } catch (e) {
       _showSnackBar('Failed to search: $e');

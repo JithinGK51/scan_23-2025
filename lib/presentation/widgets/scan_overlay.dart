@@ -115,33 +115,76 @@ class ScanOverlay extends StatelessWidget {
   }
 
   Widget _buildCornerIndicator(double rotation) {
-    return Transform.rotate(
-      angle: rotation * 3.14159 / 180,
-      child: Container(
-        width: 20,
-        height: 20,
-        decoration: BoxDecoration(
-          border: Border.all(color: _getFrameColor(), width: 3),
-        ),
-        child: Stack(
-          children: [
-            // Horizontal line
-            Positioned(
-              top: 8,
-              left: 0,
-              right: 0,
-              child: Container(height: 3, color: _getFrameColor()),
+    return AnimatedBuilder(
+      animation: pulseController,
+      builder: (context, child) {
+        return Transform.rotate(
+          angle: rotation * 3.14159 / 180,
+          child: Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: _getFrameColor().withValues(
+                  alpha: 0.8 + (pulseController.value * 0.2),
+                ),
+                width: 4,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: _getFrameColor().withValues(
+                    alpha: 0.3 + (pulseController.value * 0.4),
+                  ),
+                  blurRadius: 8 + (pulseController.value * 4),
+                  spreadRadius: 2,
+                ),
+              ],
             ),
-            // Vertical line
-            Positioned(
-              left: 8,
-              top: 0,
-              bottom: 0,
-              child: Container(width: 3, color: _getFrameColor()),
+            child: Stack(
+              children: [
+                // Horizontal line
+                Positioned(
+                  top: 10,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: _getFrameColor(),
+                      borderRadius: BorderRadius.circular(2),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _getFrameColor().withValues(alpha: 0.5),
+                          blurRadius: 4,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                // Vertical line
+                Positioned(
+                  left: 10,
+                  top: 0,
+                  bottom: 0,
+                  child: Container(
+                    width: 4,
+                    decoration: BoxDecoration(
+                      color: _getFrameColor(),
+                      borderRadius: BorderRadius.circular(2),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _getFrameColor().withValues(alpha: 0.5),
+                          blurRadius: 4,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 
@@ -265,27 +308,63 @@ class LaserPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint =
-        Paint()
-          ..color = AppColors.hackerAccent
-          ..strokeWidth = 2
-          ..style = PaintingStyle.stroke;
-
     // Calculate laser position
     final y = progress * frameSize;
 
-    // Draw laser line
+    // Create gradient for laser line
+    final gradient = LinearGradient(
+      colors: [
+        Colors.transparent,
+        AppColors.hackerAccent,
+        AppColors.hackerAccent,
+        Colors.transparent,
+      ],
+      stops: const [0.0, 0.3, 0.7, 1.0],
+    );
+
+    // Draw main laser line with gradient
+    final paint =
+        Paint()
+          ..shader = gradient.createShader(
+            Rect.fromLTWH(0, y - 2, frameSize, 4),
+          )
+          ..strokeWidth = 4
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round;
+
     canvas.drawLine(Offset(0, y), Offset(frameSize, y), paint);
 
-    // Add glow effect
-    final glowPaint =
-        Paint()
-          ..color = AppColors.hackerAccent.withValues(alpha: 0.3)
-          ..strokeWidth = 6
-          ..style = PaintingStyle.stroke
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
+    // Add multiple glow effects for better visibility
+    final glowPaints = [
+      Paint()
+        ..color = AppColors.hackerAccent.withValues(alpha: 0.4)
+        ..strokeWidth = 8
+        ..style = PaintingStyle.stroke
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2),
+      Paint()
+        ..color = AppColors.hackerAccent.withValues(alpha: 0.2)
+        ..strokeWidth = 12
+        ..style = PaintingStyle.stroke
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+    ];
 
-    canvas.drawLine(Offset(0, y), Offset(frameSize, y), glowPaint);
+    for (final glowPaint in glowPaints) {
+      canvas.drawLine(Offset(0, y), Offset(frameSize, y), glowPaint);
+    }
+
+    // Add scanning particles effect
+    final particleCount = 3;
+    final particlePaint =
+        Paint()
+          ..color = AppColors.hackerAccent.withValues(alpha: 0.8)
+          ..style = PaintingStyle.fill;
+
+    for (int i = 0; i < particleCount; i++) {
+      final particleX =
+          (frameSize / particleCount) * i + (frameSize / particleCount) * 0.5;
+      final particleY = y + (i % 2 == 0 ? -2 : 2);
+      canvas.drawCircle(Offset(particleX, particleY), 2, particlePaint);
+    }
   }
 
   @override

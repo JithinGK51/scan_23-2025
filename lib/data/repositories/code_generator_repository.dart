@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:qr_flutter/qr_flutter.dart';
+import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import '../../core/constants/app_constants.dart';
@@ -14,30 +14,12 @@ class CodeGeneratorRepository {
     Color? foregroundColor,
     Color? backgroundColor,
   }) {
-    return QrImageView(
+    return PrettyQrView.data(
       data: data,
-      version: QrVersions.auto,
-      size: size,
-      eyeStyle: QrEyeStyle(
-        color: foregroundColor ?? Colors.black,
-        eyeShape: QrEyeShape.square,
+      decoration: PrettyQrDecoration(
+        shape: PrettyQrSmoothSymbol(color: foregroundColor ?? Colors.black),
+        background: backgroundColor ?? Colors.white,
       ),
-      dataModuleStyle: QrDataModuleStyle(
-        color: foregroundColor ?? Colors.black,
-        dataModuleShape: QrDataModuleShape.square,
-      ),
-      backgroundColor: backgroundColor ?? Colors.white,
-      errorStateBuilder: (context, error) {
-        return Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: const Center(child: Icon(Icons.error, color: Colors.red)),
-        );
-      },
     );
   }
 

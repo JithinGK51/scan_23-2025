@@ -84,9 +84,10 @@ class _BarcodeGeneratorScreenState
       children: [
         Text(
           'Barcode Type',
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
         const SizedBox(height: 8),
         Container(
@@ -95,9 +96,18 @@ class _BarcodeGeneratorScreenState
             child: DropdownButton<String>(
               value: _selectedType,
               isExpanded: true,
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
               items:
                   AppConstants.barcodeTypes.map((type) {
-                    return DropdownMenuItem(value: type, child: Text(type));
+                    return DropdownMenuItem(
+                      value: type,
+                      child: Text(
+                        type,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
+                    );
                   }).toList(),
               onChanged: (value) {
                 setState(() {
@@ -119,17 +129,24 @@ class _BarcodeGeneratorScreenState
       children: [
         Text(
           'Content',
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
         const SizedBox(height: 8),
         Container(
           decoration: MaterialStyles.container,
           child: TextFormField(
             controller: _contentController,
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             decoration: InputDecoration(
               hintText: _getHintText(),
+              hintStyle: TextStyle(
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.6),
+              ),
               border: InputBorder.none,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
@@ -219,9 +236,10 @@ class _BarcodeGeneratorScreenState
       children: [
         Text(
           'Preview',
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
         const SizedBox(height: 16),
         Center(

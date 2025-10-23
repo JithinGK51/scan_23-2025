@@ -20,7 +20,7 @@ dependencies:
   
   # Generation
   barcode_widget: ^2.0.4
-  qr_flutter: ^4.1.0
+  pretty_qr_code: ^3.3.0
   
   # State Management
   flutter_riverpod: ^2.5.1
