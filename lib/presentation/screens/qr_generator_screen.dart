@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/constants/app_constants.dart';
-import '../../core/themes/colors.dart';
 import '../../core/themes/neumorphic_styles.dart';
 import '../../data/repositories/code_generator_repository.dart';
-import '../../data/services/storage_service.dart';
 import '../providers/scan_history_provider.dart';
 import '../widgets/neumorphic_button.dart' as custom;
 
@@ -22,7 +19,6 @@ class _QRGeneratorScreenState extends ConsumerState<QRGeneratorScreen>
     with TickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _codeGenerator = CodeGeneratorRepository();
-  final _storageService = StorageService.instance;
 
   String _selectedType = AppConstants.qrTypes.first;
   final Map<String, TextEditingController> _controllers = {};
@@ -337,7 +333,7 @@ class _QRGeneratorScreenState extends ConsumerState<QRGeneratorScreen>
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
+                        color: Colors.black.withValues(alpha: 0.1),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),

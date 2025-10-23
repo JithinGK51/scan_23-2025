@@ -1,9 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:vibration/vibration.dart';
 import '../../core/utils/code_parser.dart';
 import '../../core/utils/permissions_helper.dart';
-import '../../core/constants/app_constants.dart';
 
 class ScannerService {
   MobileScannerController? _controller;
@@ -40,7 +39,7 @@ class ScannerService {
       _isInitialized = true;
       return true;
     } catch (e) {
-      print('Scanner initialization failed: $e');
+      debugPrint('Scanner initialization failed: $e');
       _isInitialized = false;
       return false;
     }
@@ -56,7 +55,7 @@ class ScannerService {
       await _controller!.start();
       _isScanning = true;
     } catch (e) {
-      print('Failed to start scanning: $e');
+      debugPrint('Failed to start scanning: $e');
       throw Exception('Failed to start scanning');
     }
   }
@@ -68,7 +67,7 @@ class ScannerService {
         await _controller!.stop();
         _isScanning = false;
       } catch (e) {
-        print('Failed to stop scanning: $e');
+        debugPrint('Failed to stop scanning: $e');
       }
     }
   }
@@ -81,7 +80,7 @@ class ScannerService {
       _flashOn = !_flashOn;
       await _controller!.toggleTorch();
     } catch (e) {
-      print('Failed to toggle flash: $e');
+      debugPrint('Failed to toggle flash: $e');
       _flashOn = !_flashOn; // Revert on error
     }
   }
@@ -96,7 +95,7 @@ class ScannerService {
         await _controller!.toggleTorch();
       }
     } catch (e) {
-      print('Failed to set flash: $e');
+      debugPrint('Failed to set flash: $e');
     }
   }
 
@@ -108,7 +107,7 @@ class ScannerService {
       _isFrontCamera = !_isFrontCamera;
       await _controller!.switchCamera();
     } catch (e) {
-      print('Failed to switch camera: $e');
+      debugPrint('Failed to switch camera: $e');
       _isFrontCamera = !_isFrontCamera; // Revert on error
     }
   }
@@ -146,7 +145,7 @@ class ScannerService {
         await Vibration.vibrate(duration: 100);
       }
     } catch (e) {
-      print('Vibration feedback failed: $e');
+      debugPrint('Vibration feedback failed: $e');
     }
   }
 
@@ -178,19 +177,19 @@ class ScannerService {
   // Update detection speed
   Future<void> updateDetectionSpeed(DetectionSpeed speed) async {
     // Simplified implementation
-    print('Detection speed updated to: $speed');
+    debugPrint('Detection speed updated to: $speed');
   }
 
   // Set detection formats
   Future<void> setDetectionFormats(List<BarcodeFormat> formats) async {
     // Simplified implementation
-    print('Detection formats updated: $formats');
+    debugPrint('Detection formats updated: $formats');
   }
 
   // Enable/disable return image
   Future<void> setReturnImage(bool enabled) async {
     // Simplified implementation
-    print('Return image set to: $enabled');
+    debugPrint('Return image set to: $enabled');
   }
 
   // Get available cameras
@@ -198,7 +197,7 @@ class ScannerService {
     try {
       return [];
     } catch (e) {
-      print('Failed to get available cameras: $e');
+      debugPrint('Failed to get available cameras: $e');
       return [];
     }
   }
@@ -208,7 +207,7 @@ class ScannerService {
     try {
       return true; // Simplified implementation
     } catch (e) {
-      print('Camera availability check failed: $e');
+      debugPrint('Camera availability check failed: $e');
       return false;
     }
   }
@@ -221,7 +220,7 @@ class ScannerService {
   // Set camera resolution
   Future<void> setCameraResolution(dynamic resolution) async {
     // Simplified implementation
-    print('Camera resolution set to: $resolution');
+    debugPrint('Camera resolution set to: $resolution');
   }
 
   // Dispose scanner
@@ -230,7 +229,7 @@ class ScannerService {
       try {
         await _controller!.dispose();
       } catch (e) {
-        print('Failed to dispose scanner: $e');
+        debugPrint('Failed to dispose scanner: $e');
       }
       _controller = null;
     }

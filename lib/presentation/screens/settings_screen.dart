@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/themes/app_theme.dart';
@@ -293,7 +292,9 @@ class SettingsScreen extends ConsumerWidget {
         Text(
           value,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.7),
           ),
         ),
       ],
@@ -333,7 +334,9 @@ class SettingsScreen extends ConsumerWidget {
 
     if (confirmed == true) {
       await ref.read(scanHistoryProvider.notifier).clearAllHistory();
-      _showSnackBar(context, 'History cleared');
+      if (context.mounted) {
+        _showSnackBar(context, 'History cleared');
+      }
     }
   }
 
@@ -361,7 +364,9 @@ class SettingsScreen extends ConsumerWidget {
 
     if (confirmed == true) {
       await ref.read(settingsProvider.notifier).resetStatistics();
-      _showSnackBar(context, 'Statistics reset');
+      if (context.mounted) {
+        _showSnackBar(context, 'Statistics reset');
+      }
     }
   }
 

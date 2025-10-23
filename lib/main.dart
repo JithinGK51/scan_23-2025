@@ -81,7 +81,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       bottomNavigationBar: ConvexAppBar(
         style: TabStyle.reactCircle,
         backgroundColor: Theme.of(context).colorScheme.surface,
-        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
         activeColor: Theme.of(context).colorScheme.primary,
         items: const [
           TabItem(icon: Icons.qr_code_scanner, title: 'Scan'),
@@ -103,39 +103,39 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
 // Self-test function for debug mode
 Future<void> _runSelfTest() async {
-  print('🔧 ProScanner Self-Test Starting...');
+  debugPrint('🔧 ProScanner Self-Test Starting...');
 
   try {
     // Test Hive initialization
     Hive.box<ScanHistoryModel>(AppConstants.historyBoxName);
     Hive.box<AppSettingsModel>(AppConstants.settingsBoxName);
-    print('✅ Hive boxes initialized successfully');
+    debugPrint('✅ Hive boxes initialized successfully');
 
     // Test theme system
     final themeNotifier = ThemeNotifier();
     themeNotifier.getCurrentTheme();
-    print('✅ Theme system working correctly');
+    debugPrint('✅ Theme system working correctly');
 
     // Test code parser
     final testUrl = 'https://example.com';
     final parsedCode = CodeParser.parseCode(testUrl);
-    print('✅ Code parser working correctly: ${parsedCode.type}');
+    debugPrint('✅ Code parser working correctly: ${parsedCode.type}');
 
     // Test permissions (simulation)
-    print('✅ Permission system ready');
+    debugPrint('✅ Permission system ready');
 
-    print('🎉 All systems operational! ProScanner ready to launch.');
+    debugPrint('🎉 All systems operational! ProScanner ready to launch.');
   } catch (e) {
-    print('❌ Self-test failed: $e');
-    print('🔧 Attempting to fix issues...');
+    debugPrint('❌ Self-test failed: $e');
+    debugPrint('🔧 Attempting to fix issues...');
 
     // Attempt to fix common issues
     try {
       await Hive.deleteFromDisk();
       await Hive.initFlutter();
-      print('✅ Hive reset successful');
+      debugPrint('✅ Hive reset successful');
     } catch (resetError) {
-      print('❌ Could not reset Hive: $resetError');
+      debugPrint('❌ Could not reset Hive: $resetError');
     }
   }
 }

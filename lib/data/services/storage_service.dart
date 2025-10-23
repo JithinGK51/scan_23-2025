@@ -1,8 +1,7 @@
 import 'dart:io';
-import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
-import 'package:permission_handler/permission_handler.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/utils/permissions_helper.dart';
 
@@ -30,7 +29,7 @@ class StorageService {
   Future<Directory> getDownloadsDirectory() async {
     final directory = await getDownloadsDirectory();
     final appDir = Directory(
-      '${directory!.path}/${AppConstants.downloadsFolder}',
+      '${directory.path}/${AppConstants.downloadsFolder}',
     );
 
     if (!await appDir.exists()) {
@@ -66,7 +65,7 @@ class StorageService {
 
       return null;
     } catch (e) {
-      print('Error saving image to gallery: $e');
+      debugPrint('Error saving image to gallery: $e');
       return null;
     }
   }
@@ -83,7 +82,7 @@ class StorageService {
       await file.writeAsBytes(imageBytes);
       return file.path;
     } catch (e) {
-      print('Error saving image to app directory: $e');
+      debugPrint('Error saving image to app directory: $e');
       return null;
     }
   }
@@ -100,7 +99,7 @@ class StorageService {
       await file.writeAsBytes(imageBytes);
       return file.path;
     } catch (e) {
-      print('Error saving image to downloads: $e');
+      debugPrint('Error saving image to downloads: $e');
       return null;
     }
   }
@@ -138,7 +137,7 @@ class StorageService {
       }
       return 0;
     } catch (e) {
-      print('Error getting file size: $e');
+      debugPrint('Error getting file size: $e');
       return 0;
     }
   }
@@ -149,7 +148,7 @@ class StorageService {
       final file = File(filePath);
       return await file.exists();
     } catch (e) {
-      print('Error checking file existence: $e');
+      debugPrint('Error checking file existence: $e');
       return false;
     }
   }
@@ -164,7 +163,7 @@ class StorageService {
       }
       return false;
     } catch (e) {
-      print('Error deleting file: $e');
+      debugPrint('Error deleting file: $e');
       return false;
     }
   }
@@ -183,7 +182,7 @@ class StorageService {
 
       return totalSize;
     } catch (e) {
-      print('Error getting app directory size: $e');
+      debugPrint('Error getting app directory size: $e');
       return 0;
     }
   }
@@ -207,7 +206,7 @@ class StorageService {
 
       return deletedCount;
     } catch (e) {
-      print('Error cleaning old files: $e');
+      debugPrint('Error cleaning old files: $e');
       return 0;
     }
   }
@@ -226,7 +225,7 @@ class StorageService {
 
       return images;
     } catch (e) {
-      print('Error getting saved images: $e');
+      debugPrint('Error getting saved images: $e');
       return [];
     }
   }
@@ -251,7 +250,7 @@ class StorageService {
         'exists': await appDir.exists(),
       };
     } catch (e) {
-      print('Error getting storage info: $e');
+      debugPrint('Error getting storage info: $e');
       return {
         'appDirectory': '',
         'appSize': 0,
@@ -273,7 +272,7 @@ class StorageService {
 
       return backupDir;
     } catch (e) {
-      print('Error creating backup directory: $e');
+      debugPrint('Error creating backup directory: $e');
       rethrow;
     }
   }
@@ -291,7 +290,7 @@ class StorageService {
       await file.writeAsString(data);
       return file.path;
     } catch (e) {
-      print('Error exporting data to file: $e');
+      debugPrint('Error exporting data to file: $e');
       return null;
     }
   }
@@ -305,7 +304,7 @@ class StorageService {
       }
       return null;
     } catch (e) {
-      print('Error importing data from file: $e');
+      debugPrint('Error importing data from file: $e');
       return null;
     }
   }
@@ -314,8 +313,9 @@ class StorageService {
   String formatFileSize(int bytes) {
     if (bytes < 1024) return '$bytes B';
     if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
-    if (bytes < 1024 * 1024 * 1024)
+    if (bytes < 1024 * 1024 * 1024) {
       return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+    }
     return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(1)} GB';
   }
 
@@ -323,12 +323,12 @@ class StorageService {
   Future<int> getAvailableStorageSpace() async {
     try {
       final directory = await getApplicationDocumentsDirectory();
-      final stat = await directory.stat();
+      await directory.stat();
       // This is a simplified implementation
       // In a real app, you might use platform-specific APIs
       return 1024 * 1024 * 1024; // 1GB default
     } catch (e) {
-      print('Error getting available storage space: $e');
+      debugPrint('Error getting available storage space: $e');
       return 0;
     }
   }

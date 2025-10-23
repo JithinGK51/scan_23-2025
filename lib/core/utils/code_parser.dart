@@ -1,4 +1,3 @@
-import 'dart:math';
 import '../constants/app_constants.dart';
 
 enum CodeType { url, email, phone, wifi, contact, sms, calendar, text, unknown }

@@ -23,7 +23,7 @@ class MaterialStyles {
     borderRadius: BorderRadius.circular(16),
     boxShadow: [
       BoxShadow(
-        color: Colors.black.withOpacity(0.1),
+        color: Colors.black.withValues(alpha: 0.1),
         blurRadius: 8,
         offset: const Offset(0, 2),
       ),
@@ -35,7 +35,7 @@ class MaterialStyles {
     borderRadius: BorderRadius.circular(20),
     boxShadow: [
       BoxShadow(
-        color: Colors.black.withOpacity(0.15),
+        color: Colors.black.withValues(alpha: 0.15),
         blurRadius: 12,
         offset: const Offset(0, 4),
       ),
@@ -69,7 +69,7 @@ class MaterialStyles {
     borderRadius: BorderRadius.circular(8),
     boxShadow: [
       BoxShadow(
-        color: Colors.black.withOpacity(0.05),
+        color: Colors.black.withValues(alpha: 0.05),
         blurRadius: 4,
         offset: const Offset(0, 1),
       ),
@@ -79,6 +79,8 @@ class MaterialStyles {
   static BoxDecoration get insetContainer => BoxDecoration(
     color: AppColors.lightSurface,
     borderRadius: BorderRadius.circular(8),
-    border: Border.all(color: AppColors.lightTextSecondary.withOpacity(0.2)),
+    border: Border.all(
+      color: AppColors.lightTextSecondary.withValues(alpha: 0.2),
+    ),
   );
 }

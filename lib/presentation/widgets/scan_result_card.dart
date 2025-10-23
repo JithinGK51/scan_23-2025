@@ -67,7 +67,7 @@ class ScanResultCard extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: _getTypeColor().withOpacity(0.2),
+            color: _getTypeColor().withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
@@ -95,7 +95,7 @@ class ScanResultCard extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(
                     context,
-                  ).colorScheme.onSurface.withOpacity(0.7),
+                  ).colorScheme.onSurface.withValues(alpha: 0.7),
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -109,7 +109,7 @@ class ScanResultCard extends StatelessWidget {
           onPressed: onClose,
           icon: const Icon(Icons.close),
           style: IconButton.styleFrom(
-            backgroundColor: Colors.red.withOpacity(0.1),
+            backgroundColor: Colors.red.withValues(alpha: 0.1),
           ),
         ),
       ],
@@ -121,10 +121,10 @@ class ScanResultCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface.withOpacity(0.5),
+        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.3),
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
         ),
       ),
       child: Text(
@@ -213,16 +213,16 @@ class ScanResultCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: _getTypeColor().withOpacity(0.1),
+        color: _getTypeColor().withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _getTypeColor().withOpacity(0.3)),
+        border: Border.all(color: _getTypeColor().withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: _getTypeColor().withOpacity(0.2),
+              color: _getTypeColor().withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -248,7 +248,7 @@ class ScanResultCard extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(
                       context,
-                    ).colorScheme.onSurface.withOpacity(0.6),
+                    ).colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
                 ),
               ],
@@ -277,7 +277,9 @@ class ScanResultCard extends StatelessWidget {
             color: Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Theme.of(context).colorScheme.outline.withOpacity(0.3),
+              color: Theme.of(
+                context,
+              ).colorScheme.outline.withValues(alpha: 0.3),
             ),
           ),
           child: SelectableText(
@@ -309,7 +311,9 @@ class ScanResultCard extends StatelessWidget {
             color: Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Theme.of(context).colorScheme.outline.withOpacity(0.3),
+              color: Theme.of(
+                context,
+              ).colorScheme.outline.withValues(alpha: 0.3),
             ),
           ),
           child: Column(
@@ -407,7 +411,7 @@ class ScanResultCard extends StatelessWidget {
                       onAction(action, parsedCode);
                     },
                   );
-                }).toList(),
+                }),
               ],
             ),
           ),
@@ -465,7 +469,7 @@ class ScanResultCard extends StatelessWidget {
   Gradient _getCardGradient(ThemeData theme) {
     final color = _getTypeColor();
     return LinearGradient(
-      colors: [color.withOpacity(0.1), color.withOpacity(0.05)],
+      colors: [color.withValues(alpha: 0.1), color.withValues(alpha: 0.05)],
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
     );

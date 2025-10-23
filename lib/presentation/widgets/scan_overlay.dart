@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../core/themes/colors.dart';
-import '../../core/themes/neumorphic_styles.dart';
-import '../../core/constants/app_constants.dart';
 
 class ScanOverlay extends StatelessWidget {
   final AnimationController? laserController;
@@ -22,7 +20,7 @@ class ScanOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.black.withOpacity(0.5),
+      color: Colors.black.withValues(alpha: 0.5),
       child: Stack(
         children: [
           // Dark overlay with cutout
@@ -66,7 +64,7 @@ class ScanOverlay extends StatelessWidget {
             gradient: _getFrameGradient(),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.3),
+                color: Colors.black.withValues(alpha: 0.3),
                 blurRadius: 8,
                 offset: const Offset(0, 4),
               ),
@@ -160,7 +158,7 @@ class ScanOverlay extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.7),
+                color: Colors.black.withValues(alpha: 0.7),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
@@ -201,9 +199,9 @@ class ScanOverlay extends StatelessWidget {
         theme.scaffoldBackgroundColor == AppColors.hackerBackground) {
       return LinearGradient(
         colors: [
-          AppColors.hackerAccent.withOpacity(0.1),
-          AppColors.hackerAccent.withOpacity(0.3),
-          AppColors.hackerAccent.withOpacity(0.1),
+          AppColors.hackerAccent.withValues(alpha: 0.1),
+          AppColors.hackerAccent.withValues(alpha: 0.3),
+          AppColors.hackerAccent.withValues(alpha: 0.1),
         ],
         stops: const [0.0, 0.5, 1.0],
       );
@@ -211,9 +209,9 @@ class ScanOverlay extends StatelessWidget {
 
     return LinearGradient(
       colors: [
-        theme.colorScheme.primary.withOpacity(0.1),
-        theme.colorScheme.primary.withOpacity(0.3),
-        theme.colorScheme.primary.withOpacity(0.1),
+        theme.colorScheme.primary.withValues(alpha: 0.1),
+        theme.colorScheme.primary.withValues(alpha: 0.3),
+        theme.colorScheme.primary.withValues(alpha: 0.1),
       ],
       stops: const [0.0, 0.5, 1.0],
     );
@@ -229,7 +227,7 @@ class DarkOverlayPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final paint =
         Paint()
-          ..color = Colors.black.withOpacity(0.5)
+          ..color = Colors.black.withValues(alpha: 0.5)
           ..style = PaintingStyle.fill;
 
     final path =
@@ -282,7 +280,7 @@ class LaserPainter extends CustomPainter {
     // Add glow effect
     final glowPaint =
         Paint()
-          ..color = AppColors.hackerAccent.withOpacity(0.3)
+          ..color = AppColors.hackerAccent.withValues(alpha: 0.3)
           ..strokeWidth = 6
           ..style = PaintingStyle.stroke
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);

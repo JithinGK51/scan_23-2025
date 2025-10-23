@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:barcode_widget/barcode_widget.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/themes/neumorphic_styles.dart';
 import '../../data/repositories/code_generator_repository.dart';
-import '../../data/services/storage_service.dart';
 import '../providers/scan_history_provider.dart';
 import '../widgets/neumorphic_button.dart' as custom;
 
@@ -22,7 +20,6 @@ class _BarcodeGeneratorScreenState
     extends ConsumerState<BarcodeGeneratorScreen> {
   final _formKey = GlobalKey<FormState>();
   final _codeGenerator = CodeGeneratorRepository();
-  final _storageService = StorageService.instance;
 
   String _selectedType = AppConstants.barcodeTypes.first;
   final _contentController = TextEditingController();
@@ -157,7 +154,9 @@ class _BarcodeGeneratorScreenState
         Text(
           _getValidationInfo(),
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.6),
           ),
         ),
       ],
@@ -195,9 +194,9 @@ class _BarcodeGeneratorScreenState
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.red.withOpacity(0.1),
+        color: Colors.red.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.red.withOpacity(0.3)),
+        border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -233,7 +232,7 @@ class _BarcodeGeneratorScreenState
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -355,7 +354,7 @@ class _BarcodeGeneratorScreenState
       // Validate content
       if (!_codeGenerator.validateBarcodeData(_selectedType, content)) {
         setState(() {
-          _errorMessage = 'Invalid content for ${_selectedType} format';
+          _errorMessage = 'Invalid content for $_selectedType format';
         });
         return;
       }

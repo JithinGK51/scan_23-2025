@@ -1,9 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:path_provider/path_provider.dart';
-import '../models/scan_history_model.dart';
-import '../models/app_settings_model.dart';
 import '../repositories/scan_repository.dart';
 import '../repositories/settings_repository.dart';
 import '../../core/constants/app_constants.dart';
@@ -36,7 +34,7 @@ class ExportService {
 
       return filePath;
     } catch (e) {
-      print('Error exporting history to CSV: $e');
+      debugPrint('Error exporting history to CSV: $e');
       return null;
     }
   }
@@ -64,7 +62,7 @@ class ExportService {
 
       return filePath;
     } catch (e) {
-      print('Error exporting history to JSON: $e');
+      debugPrint('Error exporting history to JSON: $e');
       return null;
     }
   }
@@ -91,7 +89,7 @@ class ExportService {
 
       return filePath;
     } catch (e) {
-      print('Error exporting settings to JSON: $e');
+      debugPrint('Error exporting settings to JSON: $e');
       return null;
     }
   }
@@ -125,7 +123,7 @@ class ExportService {
 
       return filePath;
     } catch (e) {
-      print('Error exporting complete data: $e');
+      debugPrint('Error exporting complete data: $e');
       return null;
     }
   }
@@ -143,7 +141,7 @@ class ExportService {
       }
       return false;
     } catch (e) {
-      print('Error sharing CSV file: $e');
+      debugPrint('Error sharing CSV file: $e');
       return false;
     }
   }
@@ -161,7 +159,7 @@ class ExportService {
       }
       return false;
     } catch (e) {
-      print('Error sharing JSON file: $e');
+      debugPrint('Error sharing JSON file: $e');
       return false;
     }
   }
@@ -179,7 +177,7 @@ class ExportService {
       }
       return false;
     } catch (e) {
-      print('Error sharing complete data file: $e');
+      debugPrint('Error sharing complete data file: $e');
       return false;
     }
   }
@@ -217,7 +215,7 @@ class ExportService {
 
       return filePath;
     } catch (e) {
-      print('Error exporting statistics to CSV: $e');
+      debugPrint('Error exporting statistics to CSV: $e');
       return null;
     }
   }
@@ -250,7 +248,7 @@ class ExportService {
 
       return filePath;
     } catch (e) {
-      print('Error exporting history by date range: $e');
+      debugPrint('Error exporting history by date range: $e');
       return null;
     }
   }
@@ -279,7 +277,7 @@ class ExportService {
 
       return filePath;
     } catch (e) {
-      print('Error exporting history by category: $e');
+      debugPrint('Error exporting history by category: $e');
       return null;
     }
   }
@@ -340,7 +338,7 @@ class ExportService {
 
       return true;
     } catch (e) {
-      print('Error validating export data: $e');
+      debugPrint('Error validating export data: $e');
       return false;
     }
   }
@@ -360,7 +358,7 @@ class ExportService {
       }
       return {'path': filePath, 'size': 0, 'modified': null, 'exists': false};
     } catch (e) {
-      print('Error getting export file info: $e');
+      debugPrint('Error getting export file info: $e');
       return {'path': filePath, 'size': 0, 'modified': null, 'exists': false};
     }
   }

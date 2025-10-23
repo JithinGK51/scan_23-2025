@@ -1,15 +1,8 @@
 import 'dart:typed_data';
-import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:barcode_widget/barcode_widget.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
-import 'dart:io';
-import 'dart:convert';
-
-import '../models/generated_code_model.dart';
 import '../../core/constants/app_constants.dart';
 
 class CodeGeneratorRepository {
@@ -25,7 +18,14 @@ class CodeGeneratorRepository {
       data: data,
       version: QrVersions.auto,
       size: size,
-      foregroundColor: foregroundColor ?? Colors.black,
+      eyeStyle: QrEyeStyle(
+        color: foregroundColor ?? Colors.black,
+        eyeShape: QrEyeShape.square,
+      ),
+      dataModuleStyle: QrDataModuleStyle(
+        color: foregroundColor ?? Colors.black,
+        dataModuleShape: QrDataModuleShape.square,
+      ),
       backgroundColor: backgroundColor ?? Colors.white,
       errorStateBuilder: (context, error) {
         return Container(
@@ -107,7 +107,7 @@ class CodeGeneratorRepository {
 
       return null;
     } catch (e) {
-      print('Error saving QR code: $e');
+      debugPrint('Error saving QR code: $e');
       return null;
     }
   }
@@ -153,7 +153,7 @@ class CodeGeneratorRepository {
 
       return null;
     } catch (e) {
-      print('Error saving barcode: $e');
+      debugPrint('Error saving barcode: $e');
       return null;
     }
   }
@@ -164,8 +164,17 @@ class CodeGeneratorRepository {
     int width, [
     int? height,
   ]) async {
-    // Simplified implementation - return empty bytes for now
-    return Uint8List(0);
+    try {
+      // Simplified implementation - return empty bytes for now
+      // In a production app, you would use a proper widget-to-image conversion
+      debugPrint(
+        'Widget to image conversion requested for size: ${width}x${height ?? width}',
+      );
+      return Uint8List(0);
+    } catch (e) {
+      debugPrint('Error converting widget to image: $e');
+      return Uint8List(0);
+    }
   }
 
   // Generate QR Code data for different types

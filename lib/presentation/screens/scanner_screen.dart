@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:animations/animations.dart';
 
 import '../../core/themes/colors.dart';
-import '../../core/themes/neumorphic_styles.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/utils/code_parser.dart';
 import '../providers/scanner_state_provider.dart';
@@ -177,7 +176,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: AppColors.error.withOpacity(0.9),
+          color: AppColors.error.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
@@ -241,7 +240,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
         }
       }
     } catch (e) {
-      print('Error handling detected code: $e');
+      debugPrint('Error handling detected code: $e');
     }
   }
 
@@ -297,7 +296,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     try {
       final uri = Uri.parse(url);
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
       }
     } catch (e) {
       _showSnackBar('Failed to open URL: $e');
@@ -305,7 +304,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
   }
 
   Future<void> _copyToClipboard(String text) async {
-    // Implementation would use Clipboard.setData
+    await Clipboard.setData(ClipboardData(text: text));
     _showSnackBar('Copied to clipboard');
   }
 
@@ -321,7 +320,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     try {
       final uri = Uri.parse('mailto:$email');
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
       }
     } catch (e) {
       _showSnackBar('Failed to open email: $e');
@@ -332,7 +331,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     try {
       final uri = Uri.parse('tel:$phone');
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
       }
     } catch (e) {
       _showSnackBar('Failed to make call: $e');
@@ -355,7 +354,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
       final message = parsedCode.metadata?['message'] ?? '';
       final uri = Uri.parse('sms:$phone?body=$message');
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
       }
     } catch (e) {
       _showSnackBar('Failed to send SMS: $e');
@@ -373,7 +372,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
         'https://www.google.com/search?q=${Uri.encodeComponent(content)}',
       );
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
       }
     } catch (e) {
       _showSnackBar('Failed to search: $e');

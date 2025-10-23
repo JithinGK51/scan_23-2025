@@ -6,7 +6,6 @@ import '../../core/constants/app_constants.dart';
 import '../../core/themes/neumorphic_styles.dart';
 import '../../core/utils/code_parser.dart';
 import '../providers/scan_history_provider.dart';
-import '../widgets/neumorphic_button.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
@@ -18,7 +17,6 @@ class HistoryScreen extends ConsumerStatefulWidget {
 class _HistoryScreenState extends ConsumerState<HistoryScreen>
     with TickerProviderStateMixin {
   late TabController _tabController;
-  String _searchQuery = '';
 
   @override
   void initState() {
@@ -112,20 +110,26 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen>
           Icon(
             Icons.history,
             size: 64,
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.3),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.3),
           ),
           const SizedBox(height: 16),
           Text(
             'No history yet',
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.6),
             ),
           ),
           const SizedBox(height: 8),
           Text(
             'Start scanning or generating codes to see them here',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.4),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.4),
             ),
             textAlign: TextAlign.center,
           ),
@@ -143,7 +147,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen>
           leading: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: _getTypeColor(item.type).withOpacity(0.2),
+              color: _getTypeColor(item.type).withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -170,7 +174,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen>
                   fontSize: 12,
                   color: Theme.of(
                     context,
-                  ).colorScheme.onSurface.withOpacity(0.6),
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
             ],
@@ -337,7 +341,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen>
                     border: Border.all(
                       color: Theme.of(
                         context,
-                      ).colorScheme.outline.withOpacity(0.3),
+                      ).colorScheme.outline.withValues(alpha: 0.3),
                     ),
                   ),
                   child: SelectableText(
